@@ -1,0 +1,48 @@
+appId: com.mostafamagic.shop
+productName: MostafaMagic
+copyright: Mostafa Magic Shop ERP
+directories:
+  output: release
+files:
+  - dist/**/*
+  - "!dist/*.exe"
+  - "!dist/*.deb"
+  - "!dist/*.zip"
+  - "!dist/downloads/**"
+  - electron/**/*
+  - package.json
+asar: true
+win:
+  icon: electron/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mostafa Magic
+  artifactName: MostafaMagic-Setup-${version}.${ext}
+linux:
+  icon: electron/icon.png
+  category: Office;Utility;
+  maintainer: Mostafa Magic <support@mostafamagic.local>
+  synopsis: Mostafa Magic - نظام إدارة محل مصطفى ماجك للألعاب السحرية والخدع والمقالب
+  syncDesktopName: true
+  target:
+    - target: deb
+      arch:
+        - x64
+deb:
+  artifactName: MostafaMagic-${version}-amd64.${ext}
+  depends:
+    - libgtk-3-0
+    - libnss3
+    - libasound2
+    - libgbm1
+    - libxss1
+    - libxtst6
+    - xdg-utils

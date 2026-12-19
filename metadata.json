@@ -1,0 +1,6 @@
+{
+  "name": "Elgenius - نظام إدارة محل صيانة الكمبيوتر واللابتوب",
+  "description": "نظام متكامل لإدارة محل صيانة الكمبيوتر واللابتوب والعملاء وقطع الغيار والحسابات وجرد المحل يعمل أوفلاين بالكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
