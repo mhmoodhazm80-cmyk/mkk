@@ -1,0 +1,76 @@
+name: Build MostafaMagic Desktop Installers
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install project dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build hardened MostafaMagic web bundle
+        run: npm run build
+
+      - name: Minify Electron main & preload scripts
+        run: |
+          npx esbuild electron/main.cjs --minify --platform=node --outfile=electron/main.cjs --allow-overwrite
+          npx esbuild electron/preload.cjs --minify --platform=node --outfile=electron/preload.cjs --allow-overwrite
+
+      - name: Install Electron & Electron Builder
+        run: npm install --no-save --legacy-peer-deps electron electron-builder
+
+      - name: Package Windows Setup EXE
+        run: npx electron-builder --win --config electron-builder.yml --publish never
+
+      - name: Upload MostafaMagic Setup EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MostafaMagic-Windows-Setup-EXE
+          path: |
+            release/MostafaMagic-Setup-*.exe
+          if-no-files-found: error
+
+  build-ubuntu-linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install project dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build hardened MostafaMagic web bundle
+        run: npm run build
+
+      - name: Install Electron & Electron Builder
+        run: npm install --no-save --legacy-peer-deps electron electron-builder
+
+      - name: Package Ubuntu Linux DEB
+        run: npx electron-builder --linux deb --x64 --config electron-builder.yml --publish never
+
+      - name: Upload MostafaMagic Ubuntu DEB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MostafaMagic-Ubuntu-DEB
+          path: |
+            release/MostafaMagic-*.deb
+          if-no-files-found: error
